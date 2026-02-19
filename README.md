@@ -105,12 +105,42 @@ flowchart TD
 - **Vite** - Build tool e dev server
 - **Axios** - Requisições HTTP
 - **React Router** - Navegação
+- **Zod** - Validação de variáveis de ambiente
+
+## ⚙️ Configuração
+
+### Variáveis de Ambiente
+
+O projeto utiliza variáveis de ambiente com validação automática via Zod.
+
+```bash
+# 1. Copie o arquivo de exemplo
+cp .env.example .env
+
+# 2. Configure as variáveis (valores padrão já funcionam para desenvolvimento local)
+VITE_API_BASE_URL=http://localhost:3000
+VITE_API_TIMEOUT=30000
+VITE_APP_NAME=Educa.ia
+VITE_APP_ENV=development
+```
+
+**Variáveis disponíveis:**
+
+- `VITE_API_BASE_URL` - URL do backend
+- `VITE_API_TIMEOUT` - Timeout das requisições (ms)
+- `VITE_APP_NAME` - Nome da aplicação
+- `VITE_APP_ENV` - Ambiente (development | production | test)
+
+📖 **Documentação completa:** [ENV_CONFIG.md](ENV_CONFIG.md)
 
 ## 🚦 Como Executar
 
 ```bash
 # Instalar dependências
 npm install
+
+# Configurar variáveis de ambiente (ver seção acima)
+cp .env.example .env
 
 # Executar em modo desenvolvimento
 npm run start:dev
