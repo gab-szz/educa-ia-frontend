@@ -1,8 +1,9 @@
 import axios from "axios";
+import { config } from "@/config/env";
 
 export const api = axios.create({
-  baseURL: "http://localhost:3000",
-  timeout: 30000,
+  baseURL: config.api.baseURL,
+  timeout: config.api.timeout,
   headers: {
     "Content-Type": "application/json",
   },
