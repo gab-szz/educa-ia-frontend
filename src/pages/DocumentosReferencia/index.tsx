@@ -38,9 +38,11 @@ const { Title, Paragraph, Text } = Typography;
 
 const DOCUMENT_TYPES = [
   { value: "BNCC", label: "BNCC - Base Nacional Comum Curricular" },
-  { value: "CURRICULO_CIDADE", label: "Currículo da Cidade" },
-  { value: "SECRETARIA", label: "Documento da Secretaria de Educação" },
-  { value: "OUTRO", label: "Outro documento pedagógico" },
+  {
+    value: "Currículo da Cidade: Educação Infantil",
+    label: "Currículo da Cidade: Educação Infantil",
+  },
+  { value: "outros", label: "Outros documentos pedagógicos" },
 ];
 
 const GRADE_OPTIONS = [
@@ -146,9 +148,8 @@ export const DocumentosReferencia: React.FC = () => {
   const getDocumentTypeColor = (type: string) => {
     const colors: Record<string, string> = {
       BNCC: "blue",
-      CURRICULO_CIDADE: "green",
-      SECRETARIA: "orange",
-      OUTRO: "default",
+      "Currículo da Cidade: Educação Infantil": "green",
+      outros: "orange",
     };
     return colors[type] || "default";
   };
