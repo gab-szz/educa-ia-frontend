@@ -1,10 +1,10 @@
 import React from "react";
-import { Badge, Avatar } from "antd";
+import { Badge, Avatar, Select } from "antd";
 import { UserOutlined, BellOutlined, TeamOutlined } from "@ant-design/icons";
 import { useApp } from "@/contexts/AppContext";
 
 export const Header: React.FC = () => {
-  const { selectedClass } = useApp();
+  const { selectedClass, setSelectedClass, classes, loadingClasses } = useApp();
 
   return (
     <div
@@ -47,9 +47,21 @@ export const Header: React.FC = () => {
           >
             Turma Selecionada
           </div>
-          <div style={{ fontSize: 14, fontWeight: 600, color: "#333" }}>
-            {selectedClass?.name} ({selectedClass?.period})
-          </div>
+          <Select
+            value={selectedClass?.id}
+            onChange={(classId) => {
+              const classData = classes.find((c) => c.id === classId);
+              setSelectedClass(classData || null);
+            }}
+            loading={loadingClasses}
+            style={{ width: 200, fontSize: 14 }}
+            size="small"
+            options={classes.map((c) => ({
+              value: c.id,
+              label: c.name,
+            }))}
+            placeholder="Selecione uma turma"
+          />
         </div>
       </div>
 
